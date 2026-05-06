@@ -1,0 +1,15 @@
+init_config:
+
+instances:
+  - dbm: true
+    autodiscovery_db_service_check: false
+    host: 'ssql,1433'
+    reported_hostname: docker-ssql.local
+    database: MyDatabase
+    username: datadog
+    password: Password2!
+    connector: odbc
+    driver: '{ODBC Driver 18 for SQL Server}'
+    connection_string: "TrustServerCertificate=yes;Encrypt=yes"
+    collect_schemas:
+      enabled: true

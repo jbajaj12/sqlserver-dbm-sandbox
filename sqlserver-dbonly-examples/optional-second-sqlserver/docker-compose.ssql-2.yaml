@@ -1,0 +1,22 @@
+services:
+  ddagent:
+    depends_on:
+      - ssql
+      - ssql-2
+
+  ssql-2:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: sqlserver-2
+    environment:
+      - "ACCEPT_EULA=Y"
+      - "MSSQL_SA_PASSWORD=Password1!"
+    volumes:
+      - ../sqlserver-dbonly-examples/minimal-database-setup/init.sql:/init.sql
+      - ./sqlserver_init/entrypoint.sh:/entrypoint.sh
+    entrypoint: /bin/bash /entrypoint.sh
+
+  query-generator:
+    depends_on:
+      - ssql
+      - ssql-2

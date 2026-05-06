@@ -1,0 +1,60 @@
+databases:
+  sqlserver:
+    host: ssql
+    port: 1433
+    database: MyDatabase
+    user: sa
+    password: Password1!
+    enabled: true
+
+  sqlserver-2:
+    host: ssql-2
+    port: 1433
+    database: MyDatabase
+    user: sa
+    password: Password1!
+    enabled: false
+
+query_generation:
+  num_queries: 100
+  query_types:
+    - SELECT
+    - INSERT
+    - UPDATE
+  tables:
+    users:
+      columns:
+        - id
+        - name
+        - email
+        - created_at
+        - updated_at
+        - status
+    orders:
+      columns:
+        - id
+        - name
+        - email
+        - created_at
+        - updated_at
+        - status
+        - price
+        - quantity
+    products:
+      columns:
+        - id
+        - name
+        - email
+        - created_at
+        - updated_at
+        - status
+        - price
+        - quantity
+    categories:
+      columns:
+        - id
+        - name
+        - email
+        - created_at
+        - updated_at
+        - status 

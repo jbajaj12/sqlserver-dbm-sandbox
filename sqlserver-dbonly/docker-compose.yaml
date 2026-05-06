@@ -1,0 +1,46 @@
+services:
+  ddagent:
+    image: datadog/agent:7.61.0 #datadog/agent:latest for latest version
+    container_name: datadog-sqlserver
+    env_file:
+      - ~/sandbox.docker.env
+    environment:
+      - DD_APM_ENABLED=true
+      - DD_LOGS_ENABLED=true
+      - DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL=true
+      - DD_APM_NON_LOCAL_TRAFFIC=true
+      - DD_AC_EXCLUDE=name:datadog-agent-ft
+      - DD_LOG_LEVEL=debug
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc/:/host/proc/:ro
+      - /sys/fs/cgroup/:/host/sys/fs/cgroup:ro
+      - "$PWD/conf.d/sqlserver.d/conf.yaml:/etc/datadog-agent/conf.d/sqlserver.d/conf.yaml"
+      - ./datadog_init/odbc.ini:/opt/datadog-agent/embedded/etc/odbc.ini
+      - ./datadog_init/odbcinst.ini:/opt/datadog-agent/embedded/etc/odbcinst.ini
+    restart: on-failure
+    depends_on:
+      - ssql
+
+  ssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: sqlserver
+    environment:
+    - "ACCEPT_EULA=Y"
+    - "MSSQL_SA_PASSWORD=Password1!"
+    volumes:
+      - ./sqlserver_init/init.sql:/init.sql
+      - ./sqlserver_init/entrypoint.sh:/entrypoint.sh
+    entrypoint: /bin/bash /entrypoint.sh
+
+  query-generator:
+    build: 
+      context: ./query-generator
+      dockerfile: Dockerfile
+    container_name: query-generator
+    depends_on:
+      - ssql
+    volumes:
+      - ./query-generator:/app
+    restart: on-failure

@@ -1,0 +1,13 @@
+init_config:
+
+instances:
+  - dbm: true
+    autodiscovery_db_service_check: false
+    host: 'ssql-2,1433'
+    reported_hostname: ssql-2
+    database: MyDatabase
+    username: sa
+    password: Password1!
+    connector: odbc
+    driver: '{ODBC Driver 18 for SQL Server}'
+    connection_string: "TrustServerCertificate=yes;Encrypt=yes"
